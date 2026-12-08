@@ -1,35 +1,29 @@
-
 import { Injectable } from '@angular/core';
-import { AngularFirestore } from '@angular/fire/compat/firestore';
 import { AngularFireAuth } from '@angular/fire/compat/auth';
-import { take } from 'rxjs/operators';
+import { firstValueFrom } from 'rxjs';
 
 @Injectable()
 export class UserService {
-
   constructor(
-    public db: AngularFirestore,
     public afAuth: AngularFireAuth
   ) {}
 
   getCurrentUser() {
-    return this.afAuth.authState
-      .pipe(take(1))
-      .toPromise()
-      .then(user => {
-        if (user) {
-          return user;
-        }
+    return firstValueFrom(
+      this.afAuth.authState
+    ).then(user => {
+      if (!user) {
+        throw new Error('No user logged in');
+      }
 
-        return Promise.reject('No user logged in');
-      });
+      return user;
+    });
   }
 
-  updateCurrentUser(value: { name: string, photoURL: string}) {
+  updateCurrentUser(value: { name: string }) {
     return this.getCurrentUser().then(user => {
       return user.updateProfile({
-        displayName: value.name,
-        photoURL: user.photoURL
+        displayName: value.name
       });
     });
   }
