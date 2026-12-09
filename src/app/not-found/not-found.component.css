@@ -1,0 +1,266 @@
+:host {
+  display: block;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+:host *,
+:host *::before,
+:host *::after {
+  box-sizing: border-box;
+}
+
+.page-wrapper {
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  padding: clamp(12px, 2.5vh, 24px) clamp(16px, 4vw, 40px);
+  background-color: var(--paper);
+}
+
+.top-bar,
+.footer {
+  width: 100%;
+  max-width: 1120px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+
+  color: var(--ink);
+  text-decoration: none;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.brand__mark {
+  display: grid;
+  place-items: center;
+
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+
+  border-radius: var(--radius-sm);
+  background-color: color-mix(in srgb, var(--moss) 12%, var(--paper));
+  color: var(--moss);
+}
+
+.not-found {
+  flex: 1;
+  width: 100%;
+
+  display: grid;
+  place-items: center;
+
+  padding: clamp(12px, 2vh, 24px) 0;
+}
+
+.not-found__card {
+  width: min(100%, 540px);
+
+  background-color: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+
+  padding: clamp(20px, 4vh, 40px) clamp(20px, 5vw, 40px);
+
+  text-align: center;
+
+  box-shadow:
+    0 12px 32px -12px rgba(31, 42, 68, 0.08),
+    0 2px 6px rgba(31, 42, 68, 0.04);
+}
+
+.not-found__code {
+  margin: 0 0 8px;
+
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 7vw, 3.75rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.03em;
+
+  color: var(--accent);
+}
+
+.illustration {
+  display: flex;
+  justify-content: center;
+
+  margin: clamp(10px, 2vh, 20px) 0;
+}
+
+.shelf {
+  position: relative;
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 8px;
+
+  padding: 14px 18px 10px;
+
+  border-bottom: 4px solid var(--line-strong);
+  border-radius: 2px;
+}
+
+.book {
+  display: block;
+  width: 18px;
+  flex-shrink: 0;
+
+  border-radius: 3px 5px 2px 2px;
+  transition: transform 0.25s ease;
+}
+
+.book--1 {
+  height: 54px;
+  background-color: var(--moss);
+}
+
+.book--2 {
+  height: 64px;
+  background-color: var(--moss-soft);
+}
+
+.book--3 {
+  height: 58px;
+  background-color: var(--accent);
+}
+
+.book--tilted {
+  transform: rotate(-10deg) translateX(-2px);
+  transform-origin: bottom center;
+}
+
+.book--4 {
+  height: 60px;
+  background-color: var(--muted);
+}
+
+.empty-slot {
+  display: grid;
+  place-items: center;
+
+  width: 28px;
+  height: 56px;
+  flex-shrink: 0;
+
+  border: 1.5px dashed var(--muted);
+  border-radius: 4px;
+
+  color: var(--muted);
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.badge {
+  display: inline-block;
+
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+
+  background-color: color-mix(in srgb, var(--moss) 12%, var(--paper));
+  color: var(--moss);
+
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.not-found__title {
+  margin: 14px 0 10px;
+
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+
+  color: var(--ink);
+}
+
+.not-found__description {
+  max-width: 42ch;
+  margin: 0 auto 22px;
+
+  font-size: 0.975rem;
+  line-height: 1.6;
+
+  color: var(--muted);
+}
+
+.not-found__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.footer {
+  text-align: center;
+  font-size: 0.825rem;
+  color: var(--muted);
+}
+
+/* Tablets e celulares */
+@media (max-width: 600px) {
+  .not-found__card {
+    padding: 28px 20px;
+  }
+
+  .not-found__actions {
+    flex-direction: column;
+  }
+
+  .not-found__actions .btn {
+    width: 100%;
+  }
+}
+
+/* Telas com pouca altura */
+@media (max-height: 700px) {
+  .page-wrapper {
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+
+  .not-found {
+    padding: 8px 0;
+  }
+
+  .not-found__card {
+    padding-top: 18px;
+    padding-bottom: 18px;
+  }
+
+  .not-found__code {
+    font-size: clamp(2.2rem, 6vh, 3rem);
+  }
+
+  .illustration {
+    margin: 8px 0 12px;
+  }
+
+  .not-found__description {
+    margin-bottom: 14px;
+  }
+}

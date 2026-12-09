@@ -1,0 +1,74 @@
+@use './_mixins' as m;
+
+// Botões
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: var(--tap-min); padding: 0 18px; border: 0; cursor: pointer;
+  border-radius: var(--radius-pill); background: var(--accent-strong); color: var(--paper);
+  font: 600 14px/1 var(--font-body); text-decoration: none;
+
+  &--block { width: 100%; min-height: 52px; border-radius: var(--radius-md); font-size: 16px; }
+  &--outline { background: transparent; color: var(--ink); border: 1.5px solid var(--ink); }
+  &--ghost { background: transparent; color: var(--ink); font-weight: 500; text-decoration: underline; padding: 0 6px; }
+  &:disabled { opacity: 0.6; cursor: not-allowed; }
+}
+
+// Campos
+.field {
+  label { display: block; font: 600 13px var(--font-body); margin-bottom: 6px; }
+  input, textarea {
+    width: 100%; min-height: 48px; padding: 0 14px;
+    border: 1.5px solid var(--line-strong); border-radius: var(--radius-md);
+    background: var(--surface); color: var(--ink); font: 400 15px var(--font-body);
+  }
+  textarea { padding: 12px 14px; min-height: 84px; resize: vertical; }
+  .hint { font-size: 12px; color: var(--muted); margin-top: 4px; }
+}
+.error { color: var(--danger); font-size: 13px; margin-top: 4px; }
+
+// Cards, chips, progresso
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 16px; }
+
+.chip {
+  min-height: 36px; padding: 0 16px; border-radius: var(--radius-pill);
+  border: 1px solid var(--line-strong); background: transparent; color: var(--ink);
+  font: 500 13px var(--font-body); cursor: pointer;
+  &.is-active { background: var(--ink); color: var(--paper); border-color: var(--ink); font-weight: 600; }
+}
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.progress {
+  height: 8px; border-radius: 4px; background: var(--line); overflow: hidden;
+  > div { height: 100%; background: var(--moss); border-radius: 4px; }
+}
+
+// Grade de livros: 2 colunas no celular, mais no desktop
+.grid-books {
+  display: grid; gap: 18px 14px;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  @include m.desktop { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+}
+
+// Número em destaque (estatísticas e perfil)
+.stat {
+  text-align: center;
+  strong { display: block; font: 600 28px var(--font-display); }
+  span { font-size: 13px; color: var(--muted); }
+}
+
+// Linhas de lista (perfil)
+.rows { padding: 0; overflow: hidden; }
+.row {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  width: 100%; min-height: 52px; padding: 0 16px; border: 0; background: none;
+  border-bottom: 1px solid var(--line); color: var(--ink); font: 500 14px var(--font-body); text-align: left;
+  &:last-child { border-bottom: 0; }
+  &:is(button, a) { cursor: pointer; }
+  .value { color: var(--muted); font-size: 13px; }
+  &--danger { color: var(--accent-strong); font-weight: 600; }
+}
+
+.or {
+  display: flex; align-items: center; gap: 12px; font-size: 13px; color: var(--muted);
+  &::before, &::after { content: ''; flex: 1; height: 1px; background: var(--line); }
+}

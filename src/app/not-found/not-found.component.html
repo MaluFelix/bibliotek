@@ -1,0 +1,68 @@
+
+<div class="page-wrapper">
+  <header class="top-bar">
+    <a
+      routerLink="/login"
+      class="brand"
+      aria-label="Voltar ao início do Bibliotek"
+    >
+      <span class="brand__mark" aria-hidden="true">
+        <svg
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+        >
+          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+          <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+        </svg>
+      </span>
+
+      <span class="brand__name">Bibliotek</span>
+    </a>
+  </header>
+
+  <main class="not-found" aria-labelledby="error-title">
+    <div class="not-found__card">
+      <p class="not-found__code" aria-hidden="true">404</p>
+
+      <div class="illustration" aria-hidden="true">
+        <div class="shelf">
+          <span class="book book--1"></span>
+          <span class="book book--2"></span>
+          <span class="book book--3 book--tilted"></span>
+          <span class="empty-slot" title="Volume não catalogado">?</span>
+          <span class="book book--4"></span>
+        </div>
+      </div>
+
+      <span class="badge">Capítulo inexistente</span>
+
+      <h1 id="error-title" class="not-found__title">
+        Essa página não consta na estante
+      </h1>
+
+      <p class="not-found__description">
+        O link que você acessou pode ter sido movido, removido ou nunca ter
+        sido catalogado. Que tal voltar para a sua estante ou explorar novas
+        leituras?
+      </p>
+
+      <div class="not-found__actions">
+        <a routerLink="/user" class="btn">
+          Ir para a estante
+        </a>
+
+        <a routerLink="/login" class="btn btn--outline">
+          Voltar ao início
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <span>Bibliotek · Seu acervo pessoal de leitura</span>
+  </footer>
+</div>

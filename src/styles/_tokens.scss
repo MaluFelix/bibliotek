@@ -1,0 +1,27 @@
+:root {
+  // Cores
+  --ink: #1f2a44;
+  --paper: #f6efe3;
+  --surface: #fffbf4;
+  --accent: #d9663b;          // só para gráficos e textos grandes
+  --accent-strong: #b34a22;   // botões primários e links (contraste AA)
+  --moss: #44624f;
+  --moss-soft: #5b7b6a;
+  --muted: #4a5568;
+  --danger: #b3261e;
+
+  // Tipografia
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+
+  // Formas
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+  --tap-min: 44px;
+
+  // Linhas e fundos translúcidos
+  --line: color-mix(in srgb, var(--ink) 13%, transparent);
+  --line-strong: color-mix(in srgb, var(--ink) 40%, transparent);
+}

@@ -1,0 +1,30 @@
+@use './_mixins' as m;
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  line-height: 1.4;
+}
+
+h1, h2, h3 { font-family: var(--font-display); font-weight: 600; margin: 0; }
+h1 { font-size: 30px; }
+p { margin: 0; }
+a { color: var(--accent-strong); font-weight: 600; }
+button, input, textarea { font-family: inherit; }
+:focus-visible { outline: 3px solid var(--accent-strong); outline-offset: 2px; }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+
+.muted { color: var(--muted); }
+.small { font-size: 13px; }
+.stack { display: flex; flex-direction: column; gap: 14px; }
+.desktop-only { display: none !important; @include m.desktop { display: inline-flex !important; } }
+.page-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.section-title { font: 600 15px var(--font-body); margin: 0 0 12px; }

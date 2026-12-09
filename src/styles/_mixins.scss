@@ -1,0 +1,8 @@
+// Ponto de troca entre celular e desktop (menu inferior -> barra lateral)
+$bp-desktop: 900px;
+
+@mixin desktop {
+  @media (min-width: $bp-desktop) {
+    @content;
+  }
+}
