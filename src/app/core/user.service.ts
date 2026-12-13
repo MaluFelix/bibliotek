@@ -1,30 +1,28 @@
-import { Injectable } from '@angular/core';
-import { AngularFireAuth } from '@angular/fire/compat/auth';
-import { firstValueFrom } from 'rxjs';
+import { Injectable, inject } from '@angular/core';
+import { Auth, User, updateProfile, user } from '@angular/fire/auth';
+import { firstValueFrom, take } from 'rxjs';
 
 @Injectable()
 export class UserService {
-  constructor(
-    public afAuth: AngularFireAuth
-  ) {}
+  private readonly auth = inject(Auth);
 
-  getCurrentUser() {
-    return firstValueFrom(
-      this.afAuth.authState
-    ).then(user => {
-      if (!user) {
-        throw new Error('No user logged in');
-      }
+  async getCurrentUser(): Promise<User> {
+    const currentUser = await firstValueFrom(
+      user(this.auth).pipe(take(1))
+    );
 
-      return user;
-    });
+    if (!currentUser) {
+      throw new Error('No user logged in');
+    }
+
+    return currentUser;
   }
 
-  updateCurrentUser(value: { name: string }) {
-    return this.getCurrentUser().then(user => {
-      return user.updateProfile({
-        displayName: value.name
-      });
+  async updateCurrentUser(value: { name: string }): Promise<void> {
+    const currentUser = await this.getCurrentUser();
+
+    await updateProfile(currentUser, {
+      displayName: value.name
     });
   }
 }
