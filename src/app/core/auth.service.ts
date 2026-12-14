@@ -8,40 +8,54 @@ import {
   signInWithPopup,
   signOut
 } from '@angular/fire/auth';
+import { UserService } from './user.service';
 
 @Injectable()
 export class AuthService {
   private readonly auth = inject(Auth);
+  private readonly userService = inject(UserService);
 
-  doGoogleLogin(): Promise<UserCredential> {
+  async doGoogleLogin(): Promise<UserCredential> {
     const provider = new GoogleAuthProvider();
 
     provider.addScope('profile');
     provider.addScope('email');
 
-    return signInWithPopup(this.auth, provider);
+    const credential = await signInWithPopup(this.auth, provider);
+
+    await this.userService.ensureUserDocument(credential.user);
+
+    return credential;
   }
 
-  doRegister(value: {
+  async doRegister(value: {
     email: string;
     password: string;
   }): Promise<UserCredential> {
-    return createUserWithEmailAndPassword(
+    const credential = await createUserWithEmailAndPassword(
       this.auth,
       value.email,
       value.password
     );
+
+    await this.userService.ensureUserDocument(credential.user);
+
+    return credential;
   }
 
-  doLogin(value: {
+  async doLogin(value: {
     email: string;
     password: string;
   }): Promise<UserCredential> {
-    return signInWithEmailAndPassword(
+    const credential = await signInWithEmailAndPassword(
       this.auth,
       value.email,
       value.password
     );
+
+    await this.userService.ensureUserDocument(credential.user);
+
+    return credential;
   }
 
   doLogout(): Promise<void> {

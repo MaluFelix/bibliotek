@@ -1,36 +1,28 @@
 import { Injectable } from '@angular/core';
-import { Resolve, ActivatedRouteSnapshot, Router } from "@angular/router";
+import { Resolve } from '@angular/router';
 import { UserService } from '../core/user.service';
 import { FirebaseUserModel } from '../core/user.model';
 
 @Injectable()
 export class UserResolver implements Resolve<FirebaseUserModel> {
 
-  constructor(public userService: UserService, private router: Router) { }
+  constructor(private userService: UserService) {}
 
-  resolve(route: ActivatedRouteSnapshot) : Promise<FirebaseUserModel> {
+  async resolve(): Promise<FirebaseUserModel> {
+    const currentUser = await this.userService.getCurrentUser();
 
-    let user = new FirebaseUserModel();
+    await this.userService.ensureUserDocument(currentUser);
 
-    return new Promise((resolve, reject) => {
-      this.userService.getCurrentUser()
-      .then(res => {
-        if(res.providerData[0].providerId == 'password'){
-          user.image = 'https://via.placeholder.com/400x300';
-          user.name = res.displayName;
-          user.provider = res.providerData[0].providerId;
-          return resolve(user);
-        }
-        else{
-          user.image = res.photoURL;
-          user.name = res.displayName;
-          user.provider = res.providerData[0].providerId;
-          return resolve(user);
-        }
-      }, err => {
-        this.router.navigate(['/login']);
-        return reject(err);
-      })
-    })
+    const profile = new FirebaseUserModel();
+    const provider = currentUser.providerData[0]?.providerId ?? '';
+
+    profile.image = provider === 'password'
+      ? 'https://via.placeholder.com/400x300'
+      : currentUser.photoURL ?? '';
+
+    profile.name = currentUser.displayName ?? '';
+    profile.provider = provider;
+
+    return profile;
   }
 }
