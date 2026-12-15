@@ -1,0 +1,28 @@
+.forgot {
+  align-self: flex-end;
+  font-size: 14px;
+  min-height: 24px;
+}
+
+.center {
+  text-align: center;
+  font-size: 14px;
+}
+
+.google-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.google-icon-circle {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}

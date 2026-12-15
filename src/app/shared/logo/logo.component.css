@@ -1,0 +1,13 @@
+:host {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.word {
+  font: 600 24px var(--font-display);
+}
+
+.tek {
+  color: var(--accent);
+}

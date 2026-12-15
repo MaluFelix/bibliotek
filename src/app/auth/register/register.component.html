@@ -1,0 +1,150 @@
+<app-auth-layout
+  title="Criar conta"
+  subtitle="Comece a montar a sua estante"
+>
+  <button
+    type="button"
+    class="btn btn--block btn--outline"
+    (click)="google()"
+    [disabled]="busy()"
+  >
+    Cadastrar com Google
+  </button>
+
+  <div class="or">ou use seu e-mail</div>
+
+  <form
+    class="stack"
+    [formGroup]="form"
+    (ngSubmit)="submit()"
+    novalidate
+  >
+    <div class="field">
+      <label for="name">Nome</label>
+
+      <input
+        id="name"
+        type="text"
+        formControlName="name"
+        autocomplete="name"
+        placeholder="Como quer ser chamada"
+      />
+
+      @if (invalid('name')) {
+        <p class="error" role="alert">
+          Informe seu nome.
+        </p>
+      }
+    </div>
+
+    <div class="field">
+      <label for="email">E-mail</label>
+
+      <input
+        id="email"
+        type="email"
+        formControlName="email"
+        autocomplete="email"
+        placeholder="voce@exemplo.com"
+      />
+
+      @if (invalid('email')) {
+        <p class="error" role="alert">
+          Informe um e-mail válido.
+        </p>
+      }
+    </div>
+
+    <div class="field">
+      <label for="password">Senha</label>
+
+      <input
+        id="password"
+        type="password"
+        formControlName="password"
+        autocomplete="new-password"
+        placeholder="Crie uma senha"
+      />
+
+      <p class="hint">
+        Mínimo de 8 caracteres, incluindo letra maiúscula,
+        minúscula e caractere especial.
+      </p>
+
+      @if (form.controls.password.touched) {
+        @if (form.controls.password.hasError('required')) {
+          <p class="error" role="alert">
+            Informe uma senha.
+          </p>
+        } @else if (
+          form.controls.password.hasError('minlength') ||
+          form.controls.password.hasError('pattern')
+        ) {
+          <p class="error" role="alert">
+            A senha não atende aos requisitos de segurança.
+          </p>
+        }
+      }
+    </div>
+
+    <div class="field">
+      <label for="confirm">Confirmar senha</label>
+
+      <input
+        id="confirm"
+        type="password"
+        formControlName="confirm"
+        autocomplete="new-password"
+        placeholder="Repita a senha"
+      />
+
+      @if (form.controls.confirm.touched) {
+        @if (form.controls.confirm.hasError('required')) {
+          <p class="error" role="alert">
+            Confirme sua senha.
+          </p>
+        } @else if (form.hasError('mismatch')) {
+          <p class="error" role="alert">
+            As senhas não conferem.
+          </p>
+        }
+      }
+    </div>
+
+    <label class="terms">
+      <input
+        type="checkbox"
+        formControlName="terms"
+      />
+
+      <span>
+        Concordo com os termos de uso e a política de privacidade
+      </span>
+    </label>
+
+    @if (invalid('terms')) {
+      <p class="error" role="alert">
+        Aceite os termos para continuar.
+      </p>
+    }
+
+    @if (error()) {
+      <p class="error" role="alert">
+        {{ error() }}
+      </p>
+    }
+
+    <button
+      type="submit"
+      class="btn btn--block"
+      [disabled]="busy()"
+    >
+      {{ busy() ? 'Criando conta...' : 'Criar conta' }}
+    </button>
+  </form>
+
+  <p class="small center">
+    Já tem conta?
+    <a routerLink="/login">Entrar</a>
+  </p>
+</app-auth-layout>

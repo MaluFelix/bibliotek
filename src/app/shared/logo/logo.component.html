@@ -1,0 +1,31 @@
+<svg
+  [attr.width]="size()"
+  [attr.height]="size()"
+  viewBox="0 0 120 120"
+  aria-hidden="true"
+>
+  <rect
+    width="120"
+    height="120"
+    rx="26"
+    [attr.fill]="variant() === 'dark' ? '#1F2A44' : '#F6EFE3'"
+  />
+
+  <text
+    x="46"
+    y="90"
+    text-anchor="middle"
+    font-family="Fraunces, Georgia, serif"
+    font-size="84"
+    font-weight="600"
+    [attr.fill]="variant() === 'dark' ? '#F6EFE3' : '#1F2A44'"
+  >B</text>
+
+  <path d="M78 0H100V64L89 52L78 64Z" fill="#D9663B"/>
+</svg>
+
+@if (wordmark()) {
+  <span class="word">biblio<span class="tek">tek</span></span>
+} @else {
+  <span class="sr-only">Bibliotek</span>
+}

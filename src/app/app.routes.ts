@@ -12,27 +12,49 @@ export const rootRouterConfig: Routes = [
   {
     path: 'login',
     loadComponent: () =>
-      import('./login/login.component').then(m => m.LoginComponent),
+      import('./auth/login/login.component').then(
+        (m) => m.LoginComponent
+      ),
     canActivate: [guestGuard]
   },
   {
     path: 'register',
     loadComponent: () =>
-      import('./register/register.component').then(m => m.RegisterComponent),
+      import('./auth/register/register.component').then(
+        (m) => m.RegisterComponent
+      ),
+    canActivate: [guestGuard]
+  },
+  {
+    path: 'forgot-password',
+    loadComponent: () =>
+      import('./auth/forgot-password/forgot-password.component').then(
+        (m) => m.ForgotPasswordComponent
+      ),
     canActivate: [guestGuard]
   },
   {
     path: 'user',
     loadComponent: () =>
-      import('./user/user.component').then(m => m.UserComponent),
+      import('./user/user.component').then(
+        (m) => m.UserComponent
+      ),
     canActivate: [authGuard],
-    resolve: { data: UserResolver }
+    resolve: {
+      data: UserResolver
+    }
+  },
+  {
+    path: 'reset-password',
+    loadComponent: () =>
+      import('./auth/reset-password/reset-password.component')
+        .then(m => m.ResetPasswordComponent)
   },
   {
     path: '**',
     loadComponent: () =>
       import('./not-found/not-found.component').then(
-        m => m.NotFoundComponent
+        (m) => m.NotFoundComponent
       )
   }
 ];

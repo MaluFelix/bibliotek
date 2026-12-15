@@ -1,0 +1,90 @@
+:host {
+  display: flex;
+  min-height: 100dvh;
+}
+
+.brand {
+  display: none;
+}
+
+.form {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 40px 24px;
+}
+
+.inner {
+  width: 100%;
+  max-width: 380px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.mobile-logo {
+  align-self: center;
+  margin-bottom: 8px;
+}
+
+.mobile-logo ::ng-deep .word {
+  font-size: 30px;
+}
+
+@media (min-width: 900px) {
+  .brand {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 520px;
+    flex: none;
+    padding: 56px;
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .brand app-logo ::ng-deep .word {
+    font-size: 32px;
+  }
+
+  .covers {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 32px;
+  }
+
+  .covers i {
+    width: 84px;
+    height: 124px;
+    border-radius: 8px;
+    background: var(--moss);
+  }
+
+  .covers i:nth-child(2) {
+    background: var(--accent-strong);
+    margin-top: 20px;
+  }
+
+  .covers i:nth-child(3) {
+    background: #6b5a2e;
+  }
+
+  .covers i:nth-child(4) {
+    background: #3b4f7a;
+    margin-top: 20px;
+  }
+
+  .tagline {
+    font: 600 42px/1.15 var(--font-display);
+    margin-bottom: 14px;
+  }
+
+  .form {
+    align-items: center;
+  }
+
+  .mobile-logo {
+    display: none;
+  }
+}

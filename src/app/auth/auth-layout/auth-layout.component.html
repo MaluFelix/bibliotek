@@ -1,0 +1,42 @@
+<aside class="brand">
+  <app-logo variant="light" [size]="48" [wordmark]="true" />
+
+  <div>
+    <div class="covers" aria-hidden="true">
+      <i></i>
+      <i></i>
+      <i></i>
+      <i></i>
+    </div>
+
+    <p class="tagline">
+      Sua estante de leituras, em qualquer lugar
+    </p>
+
+    <p>
+      Guarde seus livros, anote o que sentiu e mantenha sua ofensiva de leitura.
+    </p>
+  </div>
+
+  <span></span>
+</aside>
+
+<section class="form">
+  <div class="inner">
+    <app-logo
+      class="mobile-logo"
+      [size]="56"
+      [wordmark]="true"
+    />
+
+    <header>
+      <h1>{{ title() }}</h1>
+
+      @if (subtitle()) {
+        <p class="muted small">{{ subtitle() }}</p>
+      }
+    </header>
+
+    <ng-content />
+  </div>
+</section>

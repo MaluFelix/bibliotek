@@ -7,7 +7,7 @@ export const environment = {
   // For Firebase JS SDK v7.20.0 and later, measurementId is optional
    firebaseConfig : {
     apiKey: "AIzaSyAPrM1a_6TgTQSt8gmWwXcuY2bAda6cqes",
-    authDomain: "bibliotek-e9bbd.firebaseapp.com",
+    authDomain: "bibliotek.com.br",
     projectId: "bibliotek-e9bbd",
     storageBucket: "bibliotek-e9bbd.firebasestorage.app",
     messagingSenderId: "597808836312",
